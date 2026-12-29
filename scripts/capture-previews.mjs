@@ -69,8 +69,8 @@ const toCapture = requested.length > 0 ? cards.filter((card) => requested.includ
 
 /**
  * Wait until the content inside `area` (viewport coordinates) has rendered: web fonts
- * are ready, the DOM has not changed for DOM_QUIET_MS, and every image intersecting
- * the area has loaded and decoded.
+ * are ready, the DOM has not changed for DOM_QUIET_MS, and every visible image
+ * intersecting the area has loaded and decoded.
  */
 async function waitForRenderedContent(page, area) {
   await page.waitForLoadState('load', { timeout: READY_TIMEOUT_MS });
@@ -111,7 +111,9 @@ async function waitForRenderedContent(page, area) {
 
       const images = [...document.images].filter((img) => {
         const r = img.getBoundingClientRect();
+        // Browsers don't load lazy images inside a closed menu, although they can have a size.
         return (
+          img.checkVisibility({ visibilityProperty: true }) &&
           r.width > 0 &&
           r.height > 0 &&
           r.left < area.x + area.width &&
