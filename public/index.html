@@ -3,26 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f9fb" />
-    <meta
-      name="description"
-      content="Practical game data, maps, and reference tools for Afallon, Ancient Kingdoms, Ardenfall, Erenshor, Idle Raiders, and The Bloodline."
-    />
+    <title>Game Compendiums: Wikis, Maps and Planners</title>
+    <meta name="description" content="Fan-made wikis, interactive maps and planners for Afallon, Ancient Kingdoms, Ardenfall, Erenshor, Idle Raiders and The Bloodline." />
+    <link rel="canonical" href="https://compendiums.org/" />
+    <meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a121b" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://compendiums.org/" />
-    <meta property="og:title" content="compendiums.org" />
     <meta property="og:site_name" content="compendiums.org" />
-    <meta
-      property="og:description"
-      content="A directory of public game data, maps, and reference tools for Afallon, Ancient Kingdoms, Ardenfall, Erenshor, Idle Raiders, and The Bloodline."
-    />
+    <meta property="og:title" content="Game Compendiums" />
+    <meta property="og:description" content="Fan-made wikis, interactive maps and planners for Afallon, Ancient Kingdoms, Ardenfall, Erenshor, Idle Raiders and The Bloodline." />
     <meta property="og:image" content="https://compendiums.org/link-preview.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Game Compendiums, with the logos of the six compendiums" />
+    <meta property="og:image:alt" content="Game Compendiums, with the art of Afallon, Ancient Kingdoms, Ardenfall, Erenshor, Idle Raiders and The Bloodline" />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>compendiums.org — Game Data, Maps, and Reference Tools</title>
-    <link rel="canonical" href="https://compendiums.org/" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -31,177 +26,173 @@
         "url": "https://compendiums.org/"
       }
     </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <main class="page" aria-labelledby="page-title">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="steam" viewBox="0 0 24 24">
+        <path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z" />
+      </symbol>
+    </svg>
+
+    <div class="page">
       <header class="site-header">
-        <a class="brand" href="/" aria-label="compendiums.org home">
-          <span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 48 48" focusable="false">
-              <path d="M24 3 28.6 19.4 45 24l-16.4 4.6L24 45l-4.6-16.4L3 24l16.4-4.6L24 3Z" />
-              <path d="M24 14 26.1 21.9 34 24l-7.9 2.1L24 34l-2.1-7.9L14 24l7.9-2.1L24 14Z" />
-            </svg>
-          </span>
-          <span>compendiums.org</span>
+        <a class="brand" href="/">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 3 28.6 19.4 45 24l-16.4 4.6L24 45l-4.6-16.4L3 24l16.4-4.6L24 3Z" />
+          </svg>
+          compendiums.org
         </a>
-      </header>
-
-      <section class="hero">
-        <div class="hero__copy">
-          <h1 id="page-title">Game Compendiums</h1>
-          <p>
-            A directory of public game data, maps, and reference tools<br />
-            for
-            <a class="steam-link" href="https://store.steampowered.com/app/2597810/Afallon/" aria-label="Afallon on Steam">Afallon</a>,
-            <a class="steam-link" href="https://store.steampowered.com/app/2241380/Ancient_Kingdoms/" aria-label="Ancient Kingdoms on Steam">Ancient Kingdoms</a>,
-            <a class="steam-link" href="https://store.steampowered.com/app/1154960/Ardenfall/" aria-label="Ardenfall on Steam">Ardenfall</a>,
-            <a class="steam-link" href="https://store.steampowered.com/app/2382520/Erenshor/" aria-label="Erenshor on Steam">Erenshor</a>,
-            <a class="steam-link" href="https://store.steampowered.com/app/5267090/" aria-label="Idle Raiders on Steam">Idle Raiders</a>, and
-            <a class="steam-link" href="https://store.steampowered.com/app/1159290/The_Bloodline/" aria-label="The Bloodline on Steam">The Bloodline</a>.
-          </p>
-        </div>
-
-        <nav class="project-list" aria-label="Compendium projects">
-          <section class="project-group project-group--available" aria-labelledby="available-projects">
-            <h2 class="project-group__title" id="available-projects">Available now</h2>
-            <div class="project-group__links">
-              <a class="project-link project-link--featured" href="https://afallon.compendiums.org">
-                <span class="project-link__preview" aria-hidden="true">
-                  <img
-                    src="/images/afallon.webp"
-                    alt=""
-                    width="1024"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span class="project-link__details">
-                  <img class="project-link__logo" src="/icons/afallon.webp" alt="" width="128" height="128" />
-                  <span class="project-link__name">Afallon</span>
-                  <span class="project-link__arrow" aria-hidden="true">→</span>
-                </span>
-              </a>
-
-              <a
-                class="project-link project-link--featured"
-                href="https://ancient-kingdoms.compendiums.org"
-              >
-                <span class="project-link__preview" aria-hidden="true">
-                  <img
-                    src="/images/ancient-kingdoms.webp"
-                    alt=""
-                    width="1024"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span class="project-link__details">
-                  <img class="project-link__logo" src="/icons/ancient-kingdoms.webp" alt="" width="128" height="128" />
-                  <span class="project-link__name">Ancient Kingdoms</span>
-                  <span class="project-link__arrow" aria-hidden="true">→</span>
-                </span>
-              </a>
-
-              <a class="project-link project-link--featured" href="https://ardenfall.compendiums.org">
-                <span class="project-link__preview" aria-hidden="true">
-                  <img
-                    src="/images/ardenfall.webp"
-                    alt=""
-                    width="1024"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span class="project-link__details">
-                  <img class="project-link__logo" src="/icons/ardenfall.webp" alt="" width="128" height="128" />
-                  <span class="project-link__name">Ardenfall</span>
-                  <span class="project-link__arrow" aria-hidden="true">→</span>
-                </span>
-              </a>
-
-              <a class="project-link project-link--featured" href="https://erenshor.compendiums.org">
-                <span class="project-link__preview" aria-hidden="true">
-                  <img
-                    src="/images/erenshor.webp"
-                    alt=""
-                    width="1024"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span class="project-link__details">
-                  <img class="project-link__logo" src="/icons/erenshor.webp" alt="" width="128" height="128" />
-                  <span class="project-link__name">Erenshor</span>
-                  <span class="project-link__arrow" aria-hidden="true">→</span>
-                </span>
-              </a>
-
-              <a class="project-link project-link--featured" href="https://idle-raiders.compendiums.org">
-                <span class="project-link__preview" aria-hidden="true">
-                  <img
-                    src="/images/idle-raiders.webp"
-                    alt=""
-                    width="1024"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span class="project-link__details">
-                  <img class="project-link__logo" src="/icons/idle-raiders.webp" alt="" width="128" height="128" />
-                  <span class="project-link__name">Idle Raiders</span>
-                  <span class="project-link__arrow" aria-hidden="true">→</span>
-                </span>
-              </a>
-
-              <a
-                class="project-link project-link--featured"
-                href="https://the-bloodline.compendiums.org"
-              >
-                <span class="project-link__preview" aria-hidden="true">
-                  <img
-                    src="/images/the-bloodline.webp"
-                    alt=""
-                    width="1024"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span class="project-link__details">
-                  <img class="project-link__logo" src="/icons/the-bloodline.webp" alt="" width="128" height="128" />
-                  <span class="project-link__name">The Bloodline</span>
-                  <span class="project-link__arrow" aria-hidden="true">→</span>
-                </span>
-              </a>
-            </div>
-          </section>
-        </nav>
-
-        <footer class="support-colophon" aria-label="Support">
-          <span class="support-colophon__rule" aria-hidden="true"></span>
-          <a
-            class="support-link"
-            href="https://ko-fi.com/wowmuch"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Support compendiums.org on Ko-fi"
-          >
-            <span>Support on Ko-fi</span>
-            <svg class="support-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path
-                d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"
-              />
+        <div class="site-links">
+          <a href="https://github.com/glockyco/compendiums.org" title="Code on GitHub" aria-label="Code on GitHub">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
             </svg>
           </a>
-          <span class="support-colophon__rule" aria-hidden="true"></span>
-        </footer>
-      </section>
-    </main>
+          <a href="https://ko-fi.com/wowmuch" aria-label="Support on Ko-fi">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z" />
+            </svg>
+            <span><span class="site-links__long">Support on </span>Ko-fi</span>
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <h1>Game Compendiums</h1>
+        <p class="lead">Fan-made wikis, interactive maps and planners. They are free and have no ads.</p>
+
+        <div class="games">
+          <article class="game">
+            <div class="game__art">
+              <img src="/images/afallon.webp" alt="" width="736" height="344" />
+            </div>
+            <div class="game__head">
+              <h2><a href="https://afallon.compendiums.org/">Afallon</a></h2>
+              <a class="game__steam" href="https://store.steampowered.com/app/2597810/Afallon/" title="Afallon on Steam" aria-label="Afallon on Steam">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam" /></svg>
+              </a>
+            </div>
+            <p class="game__about">A single-player RPG with the feel of an MMO.</p>
+            <ul class="game__pages" aria-label="Afallon pages">
+              <li><a href="https://afallon.compendiums.org/map/">Map</a></li>
+              <li><a href="https://afallon.compendiums.org/items/">Items</a></li>
+              <li><a href="https://afallon.compendiums.org/quests/">Quests</a></li>
+              <li><a href="https://afallon.compendiums.org/classes/">Classes</a></li>
+              <li><a href="https://afallon.compendiums.org/start/">Getting started</a></li>
+              <li><a href="https://afallon.compendiums.org/plan/">Crafting planner</a></li>
+            </ul>
+          </article>
+
+          <article class="game">
+            <div class="game__art">
+              <img src="/images/ancient-kingdoms.webp" alt="" width="736" height="344" />
+            </div>
+            <div class="game__head">
+              <h2><a href="https://ancient-kingdoms.compendiums.org/">Ancient Kingdoms</a></h2>
+              <a class="game__steam" href="https://store.steampowered.com/app/2241380/Ancient_Kingdoms/" title="Ancient Kingdoms on Steam" aria-label="Ancient Kingdoms on Steam">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam" /></svg>
+              </a>
+            </div>
+            <p class="game__about">A pixel art RPG for solo or online play.</p>
+            <ul class="game__pages" aria-label="Ancient Kingdoms pages">
+              <li><a href="https://ancient-kingdoms.compendiums.org/map">Map</a></li>
+              <li><a href="https://ancient-kingdoms.compendiums.org/items">Items</a></li>
+              <li><a href="https://ancient-kingdoms.compendiums.org/monsters">Monsters</a></li>
+              <li><a href="https://ancient-kingdoms.compendiums.org/classes">Classes</a></li>
+              <li><a href="https://ancient-kingdoms.compendiums.org/guides/where-to-go-next">Where to go next</a></li>
+              <li><a href="https://ancient-kingdoms.compendiums.org/mods">Mod</a></li>
+            </ul>
+          </article>
+
+          <article class="game">
+            <div class="game__art">
+              <img src="/images/ardenfall.webp" alt="" width="736" height="344" />
+            </div>
+            <div class="game__head">
+              <h2><a href="https://ardenfall.compendiums.org/">Ardenfall</a></h2>
+              <a class="game__steam" href="https://store.steampowered.com/app/1154960/Ardenfall/" title="Ardenfall on Steam" aria-label="Ardenfall on Steam">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam" /></svg>
+              </a>
+            </div>
+            <p class="game__about">An open-world RPG. The pages cover the Demo.</p>
+            <ul class="game__pages" aria-label="Ardenfall pages">
+              <li><a href="https://ardenfall.compendiums.org/demo-guide">Demo guide</a></li>
+              <li><a href="https://ardenfall.compendiums.org/map">Map</a></li>
+              <li><a href="https://ardenfall.compendiums.org/quests">Quests</a></li>
+              <li><a href="https://ardenfall.compendiums.org/items">Items</a></li>
+              <li><a href="https://ardenfall.compendiums.org/character">Character</a></li>
+              <li><a href="https://ardenfall.compendiums.org/achievements">Achievements</a></li>
+            </ul>
+          </article>
+
+          <article class="game">
+            <div class="game__art">
+              <img src="/images/erenshor.webp" alt="" width="736" height="344" loading="lazy" />
+            </div>
+            <div class="game__head">
+              <h2><a href="https://erenshor.compendiums.org/">Erenshor</a></h2>
+              <a class="game__steam" href="https://store.steampowered.com/app/2382520/Erenshor/" title="Erenshor on Steam" aria-label="Erenshor on Steam">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam" /></svg>
+              </a>
+            </div>
+            <p class="game__about">A single-player RPG that plays like a classic MMO.</p>
+            <ul class="game__pages" aria-label="Erenshor pages">
+              <li><a href="https://erenshor.compendiums.org/map">World map</a></li>
+              <li><a href="https://erenshor.compendiums.org/zone-maps">Zone maps</a></li>
+              <li><a href="https://erenshor.compendiums.org/adventure-guide">Adventure Guide</a></li>
+              <li><a href="https://erenshor.compendiums.org/mod">Mods</a></li>
+              <li><a href="https://erenshor.compendiums.org/spreadsheet">Spreadsheet</a></li>
+            </ul>
+          </article>
+
+          <article class="game">
+            <div class="game__art">
+              <img src="/images/idle-raiders.webp" alt="" width="736" height="344" loading="lazy" />
+            </div>
+            <div class="game__head">
+              <h2><a href="https://idle-raiders.compendiums.org/">Idle Raiders</a></h2>
+              <a class="game__steam" href="https://store.steampowered.com/app/5267090/" title="Idle Raiders on Steam" aria-label="Idle Raiders on Steam">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam" /></svg>
+              </a>
+            </div>
+            <p class="game__about">An idle RPG with raids and a town to build.</p>
+            <ul class="game__pages" aria-label="Idle Raiders pages">
+              <li><a href="https://idle-raiders.compendiums.org/mechanics/Start/">Beginner's guide</a></li>
+              <li><a href="https://idle-raiders.compendiums.org/raids/">Raids</a></li>
+              <li><a href="https://idle-raiders.compendiums.org/equipment/">Equipment</a></li>
+              <li><a href="https://idle-raiders.compendiums.org/skills/">Skills</a></li>
+              <li><a href="https://idle-raiders.compendiums.org/quests/">Quests</a></li>
+              <li><a href="https://idle-raiders.compendiums.org/party/">Party planner</a></li>
+            </ul>
+          </article>
+
+          <article class="game">
+            <div class="game__art">
+              <img src="/images/the-bloodline.webp" alt="" width="736" height="344" loading="lazy" />
+            </div>
+            <div class="game__head">
+              <h2><a href="https://the-bloodline.compendiums.org/">The Bloodline</a></h2>
+              <a class="game__steam" href="https://store.steampowered.com/app/1159290/The_Bloodline/" title="The Bloodline on Steam" aria-label="The Bloodline on Steam">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam" /></svg>
+              </a>
+            </div>
+            <p class="game__about">A sandbox RPG with melee, magic and crafting.</p>
+            <ul class="game__pages" aria-label="The Bloodline pages">
+              <li><a href="https://the-bloodline.compendiums.org/items/">Items</a></li>
+              <li><a href="https://the-bloodline.compendiums.org/creatures/">Creatures</a></li>
+              <li><a href="https://the-bloodline.compendiums.org/skills/">Skills</a></li>
+              <li><a href="https://the-bloodline.compendiums.org/quests/">Quests</a></li>
+              <li><a href="https://the-bloodline.compendiums.org/professions/">Professions</a></li>
+              <li><a href="https://the-bloodline.compendiums.org/planner/">Character planner</a></li>
+            </ul>
+          </article>
+        </div>
+      </main>
+
+      <footer class="credits">Made by WoW_Much. The games and their art belong to their developers.</footer>
+    </div>
   </body>
 </html>

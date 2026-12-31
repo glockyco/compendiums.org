@@ -7,9 +7,9 @@
     "dev": "python3 scripts/dev-server.py",
     "deploy": "wrangler deploy",
     "dry-run": "wrangler deploy --dry-run",
-    "previews": "node scripts/capture-previews.mjs",
-    "banners": "node scripts/render-guide-banners.mjs",
-    "link-preview": "node scripts/render-link-preview.mjs"
+    "art": "bun scripts/fetch-art.mjs",
+    "banners": "bun scripts/render-guide-banners.mjs",
+    "link-preview": "bun scripts/render-link-preview.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.0.2",

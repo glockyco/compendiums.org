@@ -1,93 +1,27 @@
 :root {
   color-scheme: light dark;
-  --bg: oklch(0.985 0.004 230);
-  --bg-rgb: 247 249 251;
-  --ink: oklch(0.16 0.025 245);
-  --muted: oklch(0.39 0.026 235);
-  --subtle: oklch(0.58 0.032 220);
-  --line: oklch(0.62 0.032 205 / 0.36);
-  --line-strong: oklch(0.42 0.055 198 / 0.62);
-  --surface: oklch(0.995 0.002 230 / 0.78);
-  --surface-hover: oklch(0.965 0.018 205 / 0.72);
-  --accent: oklch(0.48 0.075 190);
-  --accent-strong: oklch(0.36 0.085 192);
-  --focus: oklch(0.62 0.12 190 / 0.34);
-  --shadow: 0 18px 70px oklch(0.18 0.025 245 / 0.08);
-  --page: min(1180px, calc(100% - clamp(28px, 6vw, 96px)));
-  font-family:
-    ui-serif,
-    Georgia,
-    Cambria,
-    "Times New Roman",
-    serif;
+  --bg: light-dark(#f7f9fb, #0a121b);
+  --glow: light-dark(#d5e9e9, #12303a);
+  --ink: light-dark(#0c1620, #e8edf1);
+  --muted: light-dark(#3f4f5b, #a9b7c1);
+  --line: light-dark(#c3d0d6, #26363f);
+  --card: light-dark(#fff, #111d28);
+  --button: light-dark(#e9f1f3, #1a2a35);
+  --accent: light-dark(#0b625f, #6fd0c6);
+  --serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--ink);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: oklch(0.14 0.025 245);
-    --bg-rgb: 13 18 29;
-    --ink: oklch(0.94 0.01 230);
-    --muted: oklch(0.74 0.018 225);
-    --subtle: oklch(0.58 0.032 220);
-    --line: oklch(0.68 0.032 205 / 0.25);
-    --line-strong: oklch(0.72 0.07 190 / 0.5);
-    --surface: oklch(0.18 0.026 245 / 0.72);
-    --surface-hover: oklch(0.24 0.038 230 / 0.76);
-    --accent: oklch(0.73 0.105 188);
-    --accent-strong: oklch(0.82 0.085 188);
-    --focus: oklch(0.73 0.105 188 / 0.42);
-    --shadow: 0 18px 70px oklch(0 0 0 / 0.28);
-  }
 }
 
 * {
   box-sizing: border-box;
 }
 
-html {
-  min-width: 320px;
-  min-height: 100%;
-  background:
-    radial-gradient(circle at 50% 15%, oklch(0.86 0.035 190 / 0.32), transparent 28rem),
-    linear-gradient(180deg, var(--bg), var(--bg));
-}
-
 body {
   min-height: 100vh;
   margin: 0;
-  color: var(--ink);
-}
-
-body::before,
-body::after {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  content: "";
-}
-
-body::before {
-  background:
-    radial-gradient(circle at 18% 34%, var(--accent) 0 2px, transparent 3px),
-    radial-gradient(circle at 82% 22%, var(--accent) 0 1px, transparent 2px),
-    radial-gradient(circle at 72% 77%, var(--accent) 0 2px, transparent 3px),
-    radial-gradient(circle at 24% 78%, var(--accent) 0 1px, transparent 2px),
-    linear-gradient(115deg, transparent 14%, var(--line) 14.15%, transparent 14.3%),
-    linear-gradient(35deg, transparent 24%, var(--line) 24.1%, transparent 24.25%),
-    linear-gradient(155deg, transparent 69%, var(--line) 69.12%, transparent 69.28%);
-  opacity: 0.42;
-}
-
-body::after {
-  background:
-    radial-gradient(ellipse at 3% 42%, transparent 0 18rem, var(--line) 18.05rem, transparent 18.15rem),
-    radial-gradient(ellipse at 97% 54%, transparent 0 18rem, var(--line) 18.05rem, transparent 18.15rem),
-    repeating-radial-gradient(circle at 50% 8%, transparent 0 4.9rem, var(--line) 5rem 5.03rem);
-  mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
-  opacity: 0.5;
+  background: radial-gradient(60rem 26rem at 50% -8rem, var(--glow), transparent);
 }
 
 a {
@@ -95,458 +29,304 @@ a {
 }
 
 a:focus-visible {
-  outline: 4px solid var(--focus);
-  outline-offset: 6px;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .page {
-  display: grid;
-  width: var(--page);
-  min-height: 100vh;
-  margin: 0 auto;
-  padding: clamp(20px, 3vw, 32px) 0 clamp(36px, 7vw, 72px);
-  align-content: start;
+  width: min(1200px, 100% - 2rem);
+  margin: auto;
+  padding: 1rem 0 1.5rem;
+}
+
+.icon {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentcolor;
 }
 
 .site-header {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand,
+.site-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  text-decoration: none;
 }
 
 .brand {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 0.72rem;
-  color: var(--ink);
-  font-size: clamp(1.35rem, 2vw, 1.85rem);
-  line-height: 1;
-  text-decoration: none;
+  font: 500 1.25rem var(--serif);
 }
 
-.brand__mark {
-  display: inline-grid;
-  width: 2.25rem;
-  height: 2.25rem;
-  place-items: center;
-  color: var(--accent);
-}
-
-.brand__mark svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.brand svg {
+  width: 1.8rem;
   fill: none;
-  stroke: currentcolor;
-  stroke-linecap: round;
+  stroke: var(--accent);
   stroke-linejoin: round;
-  stroke-width: 1.7;
+  stroke-width: 1.8;
 }
 
-.brand__mark svg path:last-child {
-  opacity: 0.42;
+.site-links {
+  display: flex;
+  gap: 0.4rem;
+  margin-right: -0.6rem;
 }
 
-.support-colophon {
-  display: grid;
-  grid-template-columns: minmax(2.5rem, 1fr) auto minmax(2.5rem, 1fr);
-  gap: clamp(0.9rem, 2.5vw, 1.35rem);
-  align-items: center;
-  margin-top: clamp(20px, 3vw, 28px);
-}
-
-.support-colophon__rule {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--line-strong));
-  opacity: 0.5;
-}
-
-.support-colophon__rule:last-child {
-  background: linear-gradient(90deg, var(--line-strong), transparent);
-}
-
-.support-link {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 0.48rem;
+.site-links a {
+  justify-content: center;
+  min-width: 44px;
+  padding: 0 0.6rem;
+  border-radius: 8px;
   color: var(--muted);
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
   font-size: 0.95rem;
-  font-weight: 650;
-  line-height: 1;
-  text-decoration: none;
-  transition: color 180ms ease;
 }
 
-.support-link:hover,
-.support-link:focus-visible {
+.site-links a:hover {
+  background: var(--button);
   color: var(--ink);
-}
-
-.support-link__icon {
-  display: block;
-  width: 1.65rem;
-  height: 1.65rem;
-  color: var(--accent-strong);
-  fill: currentcolor;
-}
-
-.hero {
-  gap: 0;
-  width: min(100%, 1120px);
-  margin: clamp(32px, 5vh, 52px) auto 0;
-  text-align: center;
-}
-
-.hero__copy {
-  display: grid;
-  gap: clamp(14px, 2vw, 18px);
-  justify-items: center;
 }
 
 h1,
-p {
+h2 {
   margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
 }
 
 h1 {
-  max-width: 11ch;
-  font-size: clamp(3.2rem, 8vw, 5rem);
-  font-weight: 500;
-  line-height: 0.96;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  margin: 0.7rem 0 0.35rem;
+  font-size: clamp(2rem, 4.4vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
-.hero__copy p {
-  max-width: 58ch;
+.lead {
+  max-width: 62ch;
+  margin: 0 0 1.1rem;
   color: var(--muted);
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
-  line-height: 1.6;
-  text-wrap: pretty;
+  font-size: 1.08rem;
+  line-height: 1.5;
 }
 
-.steam-link {
-  color: inherit;
-  text-decoration-color: var(--line-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  transition:
-    color 180ms ease,
-    text-decoration-color 180ms ease;
-}
-
-.steam-link:hover,
-.steam-link:focus-visible {
-  color: var(--ink);
-  text-decoration-color: var(--accent-strong);
-}
-
-.project-list {
+.games {
   display: grid;
-  gap: clamp(1.6rem, 3vw, 2.25rem);
-  text-align: left;
-  min-width: 0;
-  margin-top: clamp(28px, 4vw, 40px);
-}
-
-.project-group,
-.project-group__links {
-  display: grid;
-  min-width: 0;
-}
-
-.project-group {
-  gap: 0.85rem;
-}
-
-.project-group__links {
-  gap: 0.8rem;
-}
-
-.project-group--available .project-group__links {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
-@media (max-width: 960px) {
-  .project-group--available .project-group__links {
+.game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.game:hover {
+  border-color: var(--accent);
+}
+
+.game__art {
+  overflow: hidden;
+}
+
+.game__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.game__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.45rem 0 0.9rem;
+}
+
+.game h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+}
+
+.game h2 a {
+  text-decoration: none;
+}
+
+/* The game's link covers the whole card. The other links lie above it. */
+.game h2 a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  content: "";
+}
+
+.game h2 a:focus-visible {
+  outline: none;
+}
+
+.game h2 a:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.game__steam,
+.game__pages a {
+  position: relative;
+  z-index: 1;
+}
+
+.game__steam {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.game__steam:hover {
+  background: var(--button);
+  color: var(--ink);
+}
+
+.game__about {
+  margin: 0 0.9rem 0.7rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.game__pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: auto 0 0;
+  padding: 0 0.9rem 0.95rem;
+  list-style: none;
+}
+
+.game__pages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 0.7rem;
+  border-radius: 7px;
+  background: var(--button);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.game__pages a:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.credits {
+  margin: 1.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.not-found a {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .game__art img {
+    transition: transform 350ms;
+  }
+
+  .game:hover .game__art img {
+    transform: scale(1.025);
+  }
+}
+
+@media (max-width: 980px) {
+  .games {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.project-group__title {
-  margin: 0;
-  color: var(--subtle);
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.project-link {
-  position: relative;
-  display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr) 2rem;
-  min-width: 0;
-  gap: clamp(0.9rem, 2vw, 1.3rem);
-  align-items: center;
-  min-height: 88px;
-  padding: 1rem clamp(1rem, 2.6vw, 1.35rem);
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  color: var(--ink);
-  text-decoration: none;
-  backdrop-filter: blur(12px);
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
-}
-
-.project-link--featured {
-  display: block;
-  min-height: 0;
-  padding: 0.65rem;
-}
-
-.project-link__preview {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 8 / 5;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg);
-}
-
-.project-link__preview img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.project-link__details {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) 1.5rem;
-  min-width: 0;
-  gap: 0.8rem;
-  align-items: center;
-  padding: 0.85rem 0.35rem 0.25rem;
-}
-
-.project-link__logo {
-  display: block;
-  width: 2.75rem;
-  height: 2.75rem;
-  object-fit: contain;
-}
-
-.project-link--featured .project-link__name {
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
-}
-
-.project-link--featured:hover .project-link__preview img,
-.project-link--featured:focus-visible .project-link__preview img {
-  transform: scale(1.018);
-}
-
-.project-link::before {
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  pointer-events: none;
-  content: "";
-  background:
-    linear-gradient(90deg, transparent, var(--accent), transparent) top / 100% 1px no-repeat,
-    linear-gradient(90deg, transparent, var(--accent), transparent) bottom / 100% 1px no-repeat;
-  opacity: 0;
-  transition: opacity 180ms ease;
-}
-
-.project-link:hover,
-.project-link:focus-visible {
-  border-color: var(--accent);
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-}
-
-.project-link:hover::before,
-.project-link:focus-visible::before {
-  opacity: 0.36;
-}
-
-.project-link__name {
-  min-width: 0;
-  font-size: clamp(1.8rem, 4vw, 2.55rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  overflow-wrap: anywhere;
-}
-
-.project-link__arrow {
-  color: var(--accent-strong);
-  font-size: 2rem;
-  line-height: 1;
-  transition: transform 180ms ease;
-}
-
-.project-link:hover .project-link__arrow,
-.project-link:focus-visible .project-link__arrow {
-  transform: translateX(4px);
-}
-
-.not-found {
-  display: grid;
-  gap: 1rem;
-  max-width: 680px;
-  margin: clamp(72px, 16vh, 140px) auto 0;
-  text-align: center;
-}
-
-.not-found h1 {
-  max-width: 12ch;
-  margin: 0 auto;
-}
-
-.not-found p {
-  color: var(--muted);
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  line-height: 1.7;
-}
-
-.not-found__link {
-  justify-self: center;
-  margin-top: 1rem;
-  color: var(--accent-strong);
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-weight: 700;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.22em;
-}
-
-@media (max-width: 680px) {
-  .page {
-    padding-top: 22px;
+@media (pointer: coarse), (max-width: 640px) {
+  .game__steam {
+    width: 44px;
+    height: 44px;
   }
 
-  .site-header {
-    justify-content: flex-start;
+  .game__pages a {
+    min-height: 44px;
+    padding: 0 0.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-links {
+    gap: 0;
   }
 
-  .brand {
-    font-size: 1.2rem;
-  }
-
-
-  .brand__mark {
-    width: 1.85rem;
-    height: 1.85rem;
-  }
-
-  .hero {
-    margin-top: clamp(30px, 6vh, 46px);
-    text-align: left;
-  }
-
-  .support-colophon {
-    grid-template-columns: minmax(2.25rem, 0.18fr) auto minmax(2.25rem, 1fr);
-    justify-items: start;
-  }
-
-  .hero__copy {
-    justify-items: start;
-  }
-
-  h1 {
-    max-width: 100%;
-    font-size: clamp(2.75rem, 14vw, 3.4rem);
-  }
-
-  .hero__copy br {
+  .site-links__long {
     display: none;
   }
 
-  .project-group--available .project-group__links {
+  .games {
     grid-template-columns: 1fr;
+    gap: 0.8rem;
   }
 
-  .project-link {
-    grid-template-columns: 2.75rem minmax(0, 1fr) 1.5rem;
-    min-width: 0;
-    min-height: 82px;
-    padding: 0.9rem;
+  .game {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 0.8rem;
+    padding: 0.7rem;
   }
 
-  .project-link__name {
-    font-size: clamp(1.55rem, 9vw, 2.1rem);
+  .game__art {
+    grid-row: 1 / 3;
+    align-self: start;
+    border-radius: 7px;
   }
 
-  .project-link__arrow {
-    grid-column: 3;
-    font-size: 1.6rem;
+  .game__head {
+    margin: -0.5rem -0.5rem 0 0;
+    padding: 0;
   }
 
+  .game h2 {
+    font-size: 1.2rem;
+  }
+
+  .game__about {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .game__pages {
+    grid-column: 1 / -1;
+    margin-top: 0.7rem;
+    padding: 0;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+@media (max-width: 360px) {
+  .brand {
+    font-size: 1.1rem;
   }
 
-  .project-link:hover,
-  .project-link:focus-visible,
-  .project-link:hover .project-link__arrow,
-  .project-link:focus-visible .project-link__arrow {
-    transform: none;
+  .site-links a {
+    padding: 0;
   }
 
-  .project-link--featured:hover .project-link__preview img,
-  .project-link--featured:focus-visible .project-link__preview img {
-    transform: none;
+  .site-links span {
+    display: none;
   }
 }

@@ -5,18 +5,20 @@
  *
  * Prerequisite (one-time): bunx playwright install chromium
  *
- * The logos are the icons of the cards in public/index.html, in the same order.
+ * The pictures are those of the cards in public/index.html, in the same order.
+ * It also renders public/apple-touch-icon.png from public/favicon.svg.
  */
 
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import sharp from 'sharp';
 
 const PUBLIC_DIR = resolve(import.meta.dirname, '../public');
 const index = readFileSync(resolve(PUBLIC_DIR, 'index.html'), 'utf8');
-const names = [...new Set([...index.matchAll(/\/icons\/([a-z-]+)\.webp/g)].map((match) => match[1]))];
-const logos = names
-  .map((name) => `<img src="data:image/webp;base64,${readFileSync(resolve(PUBLIC_DIR, 'icons', `${name}.webp`)).toString('base64')}">`)
+const names = [...new Set([...index.matchAll(/\/images\/([a-z-]+)\.webp/g)].map((match) => match[1]))];
+const art = names
+  .map((name) => `<img src="data:image/webp;base64,${readFileSync(resolve(PUBLIC_DIR, 'images', `${name}.webp`)).toString('base64')}">`)
   .join('');
 
 const browser = await chromium.launch();
@@ -26,15 +28,22 @@ await page.setContent(`<style>
   body { display: grid; place-content: center; justify-items: center; width: 1200px; height: 630px; background: radial-gradient(circle at 50% 20%, #12303a, #060d14 70%); color: #e8eef3; font-family: Georgia, serif }
   p { display: flex; align-items: center; gap: 16px; color: #9fb3bd; font-size: 34px }
   svg { width: 44px; fill: none; stroke: #4fc0b5; stroke-width: 2 }
-  h1 { margin: 22px 0 58px; font-size: 104px; font-weight: 400; letter-spacing: -3px; line-height: 1 }
-  div { display: flex; gap: 40px }
-  img { width: 112px; height: 112px; object-fit: contain }
+  h1 { margin: 10px 0 34px; font-size: 84px; font-weight: 400; letter-spacing: -3px; line-height: 1 }
+  div { display: grid; grid-template-columns: repeat(3, 336px); gap: 18px }
+  img { display: block; width: 336px; height: 157px; border-radius: 10px }
 </style>
-<p><svg viewBox="0 0 48 48"><path d="M24 3 28.6 19.4 45 24l-16.4 4.6L24 45l-4.6-16.4L3 24l16.4-4.6L24 3Z"/><path d="M24 14 26.1 21.9 34 24l-7.9 2.1L24 34l-2.1-7.9L14 24l7.9-2.1L24 14Z"/></svg>compendiums.org</p>
+<p><svg viewBox="0 0 48 48"><path d="M24 3 28.6 19.4 45 24l-16.4 4.6L24 45l-4.6-16.4L3 24l16.4-4.6L24 3Z"/></svg>compendiums.org</p>
 <h1>Game Compendiums</h1>
-<div>${logos}</div>`);
+<div>${art}</div>`);
 await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())));
 const path = resolve(PUBLIC_DIR, 'link-preview.png');
-await page.screenshot({ path });
+// A palette keeps the file small enough for chats that skip large images.
+await sharp(await page.screenshot()).png({ palette: true, quality: 90 }).toFile(path);
 console.log(path);
 await browser.close();
+
+await sharp(resolve(PUBLIC_DIR, 'favicon.svg'), { density: 270 })
+  .resize(180, 180)
+  .flatten({ background: '#0a121b' })
+  .png()
+  .toFile(resolve(PUBLIC_DIR, 'apple-touch-icon.png'));
