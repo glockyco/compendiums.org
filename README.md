@@ -16,6 +16,7 @@ bun run dev        # serves public/ and prints the local URL
 bun run dry-run    # checks the Worker bundle, as CI does on every push
 bun run deploy     # deploys to compendiums.org
 bun run previews   # recaptures every card screenshot from its live site
+bun run banners    # renders the "Like, Favorite, Share" banners for the Steam guides
 ```
 
 `bun run deploy` publishes `public/` to the Cloudflare Worker that [`wrangler.jsonc`](wrangler.jsonc) configures.
@@ -29,6 +30,10 @@ bun run previews   # recaptures every card screenshot from its live site
 3. For a new live project, run `bun run previews <name>`. It captures the preview at the size that the card's image declares.
 4. Link the new compendium from the "More Compendiums" section of the other compendiums' About pages.
 
+## Steam guide banners
+
+Each compendium's Steam guide ends with a "Like, Favorite, Share" banner. `bun run banners` renders them to `steam-guides/<name>.png` from the logos in `steam-guides/logos/` and the colors in [`scripts/render-guide-banners.mjs`](scripts/render-guide-banners.mjs). `bun run banners afallon` renders one. Steam keeps its own copy, so upload a changed banner to the guide again.
+
 ## Design
 
 The page is a plain directory: the game names, screenshots of the current live sites, and links to each compendium's own subdomain. It has no descriptions or marketing copy and does not take on any one game's look. The Ko-fi link stays a quiet link below the projects. Target WCAG AA with full keyboard use and no horizontal scrolling on phones.
@@ -37,4 +42,4 @@ Use only the apex domain, without a `www` DNS record or redirect. Compendium dep
 
 ## License
 
-The source code is licensed under the [MIT License](LICENSE). The license does not cover the preview screenshots or the games' names, text and artwork they show.
+The source code is licensed under the [MIT License](LICENSE). The license does not cover the preview screenshots, the logos and banners in `steam-guides/` or the games' names, text and artwork they show.

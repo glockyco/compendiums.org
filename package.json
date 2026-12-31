@@ -7,7 +7,8 @@
     "dev": "python3 scripts/dev-server.py",
     "deploy": "wrangler deploy",
     "dry-run": "wrangler deploy --dry-run",
-    "previews": "node scripts/capture-previews.mjs"
+    "previews": "node scripts/capture-previews.mjs",
+    "banners": "node scripts/render-guide-banners.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.0.2",
