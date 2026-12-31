@@ -135,11 +135,12 @@ h1 {
   border-color: var(--accent);
 }
 
-.game__art {
+.game__shot {
   overflow: hidden;
+  border-bottom: 1px solid var(--line);
 }
 
-.game__art img {
+.game__shot img {
   display: block;
   width: 100%;
   height: auto;
@@ -242,11 +243,11 @@ h1 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .game__art img {
+  .game__shot img {
     transition: transform 350ms;
   }
 
-  .game:hover .game__art img {
+  .game:hover .game__shot img {
     transform: scale(1.025);
   }
 }
@@ -281,39 +282,6 @@ h1 {
   .games {
     grid-template-columns: 1fr;
     gap: 0.8rem;
-  }
-
-  .game {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    column-gap: 0.8rem;
-    padding: 0.7rem;
-  }
-
-  .game__art {
-    grid-row: 1 / 3;
-    align-self: start;
-    border-radius: 7px;
-  }
-
-  .game__head {
-    margin: -0.5rem -0.5rem 0 0;
-    padding: 0;
-  }
-
-  .game h2 {
-    font-size: 1.2rem;
-  }
-
-  .game__about {
-    margin: 0;
-    font-size: 0.9rem;
-  }
-
-  .game__pages {
-    grid-column: 1 / -1;
-    margin-top: 0.7rem;
-    padding: 0;
   }
 }
 

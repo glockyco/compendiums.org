@@ -17,7 +17,7 @@ import sharp from 'sharp';
 const PUBLIC_DIR = resolve(import.meta.dirname, '../public');
 const index = readFileSync(resolve(PUBLIC_DIR, 'index.html'), 'utf8');
 const names = [...new Set([...index.matchAll(/\/images\/([a-z-]+)\.webp/g)].map((match) => match[1]))];
-const art = names
+const shots = names
   .map((name) => `<img src="data:image/webp;base64,${readFileSync(resolve(PUBLIC_DIR, 'images', `${name}.webp`)).toString('base64')}">`)
   .join('');
 
@@ -34,7 +34,7 @@ await page.setContent(`<style>
 </style>
 <p><svg viewBox="0 0 48 48"><path d="M24 3 28.6 19.4 45 24l-16.4 4.6L24 45l-4.6-16.4L3 24l16.4-4.6L24 3Z"/></svg>compendiums.org</p>
 <h1>Game Compendiums</h1>
-<div>${art}</div>`);
+<div>${shots}</div>`);
 await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())));
 const path = resolve(PUBLIC_DIR, 'link-preview.png');
 // A palette keeps the file small enough for chats that skip large images.

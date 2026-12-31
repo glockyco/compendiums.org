@@ -7,7 +7,7 @@
     "dev": "python3 scripts/dev-server.py",
     "deploy": "wrangler deploy",
     "dry-run": "wrangler deploy --dry-run",
-    "art": "bun scripts/fetch-art.mjs",
+    "previews": "bun scripts/capture-previews.mjs",
     "banners": "bun scripts/render-guide-banners.mjs",
     "link-preview": "bun scripts/render-link-preview.mjs"
   },
