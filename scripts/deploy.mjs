@@ -28,7 +28,7 @@ if (flags.length === 0) {
 
 /** What is wrong with one file of the live site, or an empty text. */
 async function problemOf(file) {
-  const path = `/${file}`.replace(/(index)?\.html$/, "");
+  const path = file === "404.html" ? "/no-such-page" : `/${file}`.replace(/(index)?\.html$/, "");
   const response = await fetch(origin + path, { redirect: "manual", headers: { "Cache-Control": "no-cache" } });
   const body = Buffer.from(await response.arrayBuffer());
   const status = file === "404.html" ? 404 : 200;
