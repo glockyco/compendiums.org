@@ -8,8 +8,8 @@ name: Upload a site
 #     with:
 #       message: ${{ inputs.commit }}
 #     secrets: inherit
-# The calling run must have an artifact `site` with the file site.tar. Each folder in it is one
-# upload, with a wrangler.jsonc and the files that it names.
+# The calling run must have an artifact `site` with the file site.tar. It holds the Wrangler
+# configuration of each upload and the files that the configuration names.
 #
 # The calling repository needs an environment `cloudflare` that only main may use, with the
 # secret CLOUDFLARE_API_TOKEN and the variable CLOUDFLARE_ACCOUNT_ID.
@@ -20,10 +20,10 @@ on:
         description: Text that Cloudflare shows beside the version, such as the commit
         type: string
         required: true
-      folders:
-        description: Folders of site.tar in the order of their upload, separated by spaces
+      configs:
+        description: Wrangler configurations in site.tar in the order of their upload, separated by spaces
         type: string
-        default: site
+        default: site/wrangler.jsonc
 
 permissions: {}
 
@@ -61,21 +61,24 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          FOLDERS: ${{ inputs.folders }}
+          CONFIGS: ${{ inputs.configs }}
           MESSAGE: ${{ inputs.message }}
         run: |
           wrangler="$RUNNER_TEMP/tool/node_modules/.bin/wrangler"
-          read -ra folders <<<"$FOLDERS"
-          first="uploads/${folders[0]}/wrangler.jsonc"
-          before=$("$wrangler" deployments status --json --config "$first" | sed -n '/^{/,$p' | jq -er '.versions[0].version_id')
-          worker=$(jq -er .name "$first")
-          echo "To go back to the version before: \`bunx wrangler rollback $before --name $worker\`" >> "$GITHUB_STEP_SUMMARY"
-          for index in "${!folders[@]}"; do
+          cd uploads
+          workers=" "
+          for config in $CONFIGS; do
             # The files of an upload need a moment to reach every location.
-            if [ "$index" -gt 0 ]; then sleep 60; fi
-            config="uploads/${folders[$index]}/wrangler.jsonc"
-            export WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/upload-$index.jsonl"
+            if [ "$workers" != " " ]; then sleep 60; fi
+            before=$("$wrangler" deployments status --json --config "$config" | sed -n '/^{/,$p' | jq -er '.versions[0].version_id')
+            WRANGLER_OUTPUT_FILE_PATH=$(mktemp)
+            export WRANGLER_OUTPUT_FILE_PATH
             "$wrangler" versions upload --config "$config" --message "$MESSAGE"
-            version=$(jq -er 'select(.type == "version-upload") | .version_id' "$WRANGLER_OUTPUT_FILE_PATH")
+            read -r worker version < <(jq -er 'select(.type == "version-upload") | "\(.worker_name) \(.version_id)"' "$WRANGLER_OUTPUT_FILE_PATH")
+            # A site can take two uploads. The way back leads to the version before the first.
+            if [[ "$workers" != *" $worker "* ]]; then
+              echo "The way back to the version before: \`bunx wrangler rollback $before --name $worker\`" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            workers+="$worker "
             "$wrangler" versions deploy "$version@100%" --config "$config" --message "$MESSAGE" --yes
           done
