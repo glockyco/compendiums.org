@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "python3 scripts/dev-server.py",
-    "deploy": "wrangler deploy",
+    "deploy": "bun scripts/deploy.mjs",
+    "deploy:direct": "wrangler deploy",
     "dry-run": "wrangler deploy --dry-run",
     "previews": "bun scripts/capture-previews.mjs",
     "banners": "bun scripts/render-guide-banners.mjs",

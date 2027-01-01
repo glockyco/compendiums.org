@@ -14,13 +14,15 @@ Use the Bun version in [`package.json`](package.json) so local installs, Renovat
 bun install
 bun run dev        # serves public/ and prints the local URL
 bun run dry-run    # checks the Worker bundle, as CI does on every push
-bun run deploy     # deploys to compendiums.org
+bun run deploy     # lets GitHub upload main to compendiums.org, then checks the live site
 bun run previews   # recaptures every card screenshot from its live site
 bun run banners    # renders the "Like, Favorite, Share" banners for the Steam guides
 bun run link-preview # renders the image that chats show for a link to compendiums.org, and the icon for phones
 ```
 
-`bun run deploy` publishes `public/` to the Cloudflare Worker that [`wrangler.jsonc`](wrangler.jsonc) configures.
+`bun run deploy` starts the workflow [`deploy.yml`](.github/workflows/deploy.yml) for the newest commit of `main` and needs a signed-in `gh`. The workflow uploads `public/` to the Cloudflare Worker that [`wrangler.jsonc`](wrangler.jsonc) configures. Then the command compares every file of the live site with `public/`. When GitHub doesn't work, `bun run deploy:direct` uploads from your computer. It needs `bunx wrangler login` once, and so does a change to the domain.
+
+The upload itself is in [`upload-site.yml`](.github/workflows/upload-site.yml), which other compendiums can use too. It reads the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID` from the GitHub environment `cloudflare`, which only `main` may use. The token may only edit the Worker `compendiums-site`.
 
 `bun run previews afallon` recaptures one screenshot. Look at the images before deploying, then run `bun run link-preview`, because the image for shared links shows them too. `previews`, `link-preview` and `banners` need `bunx playwright install chromium` once per machine.
 

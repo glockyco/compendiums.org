@@ -1,0 +1,81 @@
+name: Upload a site
+
+# Uploads a finished site to Cloudflare. The compendiums call this from their own deploy
+# workflow, at a reviewed full commit hash:
+#   upload:
+#     needs: build
+#     uses: glockyco/compendiums.org/.github/workflows/upload-site.yml@<hash>
+#     with:
+#       message: ${{ inputs.commit }}
+#     secrets: inherit
+# The calling run must have an artifact `site` with the file site.tar. Each folder in it is one
+# upload, with a wrangler.jsonc and the files that it names.
+#
+# The calling repository needs an environment `cloudflare` that only main may use, with the
+# secret CLOUDFLARE_API_TOKEN and the variable CLOUDFLARE_ACCOUNT_ID.
+on:
+  workflow_call:
+    inputs:
+      message:
+        description: Text that Cloudflare shows beside the version, such as the commit
+        type: string
+        required: true
+      folders:
+        description: Folders of site.tar in the order of their upload, separated by spaces
+        type: string
+        default: site
+
+permissions: {}
+
+jobs:
+  upload:
+    name: Upload to Cloudflare
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: cloudflare
+    env:
+      # renovate: datasource=npm depName=wrangler
+      WRANGLER_VERSION: 4.175.0
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # The token comes later, so no install script sees it.
+      - name: Install Wrangler
+        run: |
+          mkdir "$RUNNER_TEMP/tool"
+          cd "$RUNNER_TEMP/tool"
+          npm install --no-audit --no-fund "wrangler@$WRANGLER_VERSION"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+      - name: Unpack
+        run: |
+          mkdir uploads
+          tar -xf site.tar -C uploads
+          rm site.tar
+      # `wrangler deploy` would also set up the domain, which the token must not change.
+      - name: Upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          FOLDERS: ${{ inputs.folders }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          wrangler="$RUNNER_TEMP/tool/node_modules/.bin/wrangler"
+          read -ra folders <<<"$FOLDERS"
+          first="uploads/${folders[0]}/wrangler.jsonc"
+          before=$("$wrangler" deployments status --json --config "$first" | sed -n '/^{/,$p' | jq -er '.versions[0].version_id')
+          worker=$(jq -er .name "$first")
+          echo "To go back to the version before: \`bunx wrangler rollback $before --name $worker\`" >> "$GITHUB_STEP_SUMMARY"
+          for index in "${!folders[@]}"; do
+            # The files of an upload need a moment to reach every location.
+            if [ "$index" -gt 0 ]; then sleep 60; fi
+            config="uploads/${folders[$index]}/wrangler.jsonc"
+            export WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/upload-$index.jsonl"
+            "$wrangler" versions upload --config "$config" --message "$MESSAGE"
+            version=$(jq -er 'select(.type == "version-upload") | .version_id' "$WRANGLER_OUTPUT_FILE_PATH")
+            "$wrangler" versions deploy "$version@100%" --config "$config" --message "$MESSAGE" --yes
+          done
